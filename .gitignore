@@ -12,3 +12,8 @@ dist/
 Thumbs.db
 
 *.bak
+
+# Local environment files (keep the example file)
+.env
+.env.*
+!.env.example
