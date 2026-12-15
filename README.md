@@ -1,56 +1,40 @@
-# T&T 8 Concepts — website
+# T&T 8 Concepts
 
-Live site: https://madspeed485-spec.github.io/tt8concepts-github/
+Business website for **T&T 8 Concepts**, a web design and development business in Charlotte, NC. We design, build and host websites, web apps, mobile apps and CRMs for small businesses, from first sketch to launch. The site explains the services, shows past work and takes project requests through a contact form and a "Build your idea" page.
 
-## What is Astro?
-[Astro](https://astro.build) is a tool that builds websites. You write the page
-in small, tidy pieces ("components"), and Astro glues them together into one
-plain, fast HTML page. Visitors get exactly the same kind of static website as
-before — Astro just makes it easier to organise and edit.
+**Live site:** https://tnt8concepts.com
 
-## How the files are organised
+![T&T 8 Concepts home page](docs/screenshot.png)
+
+## Tech stack
+
+- [Astro](https://astro.build) (static site, TypeScript config, sitemap integration)
+- Vanilla CSS, no CSS framework
+- [Web3Forms](https://web3forms.com) for the contact and project forms (the access key is public by design)
+- Hosted on GitHub Pages with the custom domain tnt8concepts.com; GitHub Actions builds and deploys on every push to main
+
+## Run it locally
+
+You need [Node.js](https://nodejs.org) 22.12 or newer.
+
 ```
-src/
-  pages/index.astro        ← the home page: lists the sections in order
-  layouts/BaseLayout.astro ← <head> (title, description, fonts) + the page's JavaScript
-  components/              ← one file per section of the page
-    Header.astro  Hero.astro  Services.astro  Process.astro
-    Showcase.astro  Contact.astro  Footer.astro
-  styles/global.css        ← all the styling (colours, fonts, layout)
-  assets/carbon.png        ← carbon-fibre background tile (used by global.css)
-  utils/asset.js           ← helper that builds correct image URLs for GitHub Pages
-public/images/             ← photos, copied to the site as-is
-astro.config.mjs           ← Astro settings (site address + repo name)
-.github/workflows/deploy.yml ← tells GitHub how to build & publish the site
+npm install
+npm run dev
 ```
 
-## How to edit text
-- Open the component for the section you want (e.g. `src/components/Hero.astro`)
-  and change the words between the tags. Everything below the `---` lines is HTML.
-- The 6 "What we do" cards and the 3 "How it works" steps are simple lists at the
-  top of `Services.astro` and `Process.astro` — edit, add or remove an entry there.
-- Page title / description: `src/layouts/BaseLayout.astro`.
-- Colours and styling: `src/styles/global.css`.
-- New images: put them in `public/images/` and use `asset('images/your-file.jpg')`
-  (see `Hero.astro` for an example).
+Open http://localhost:4321/. Other commands: `npm run build` (builds to `dist/`) and `npm run preview` (serves the build).
 
-You can edit files right on github.com (open the file → pencil icon → "Commit changes").
+## Project layout
 
-## How deploying works
-Every time something is committed to the `main` branch, GitHub Actions runs
-`.github/workflows/deploy.yml`, which installs Astro, builds the site and publishes
-it to GitHub Pages. Watch progress in the repo's **Actions** tab (takes ~1 minute).
-One-time setup: repo **Settings → Pages → Source = "GitHub Actions"**.
+```
+src/pages/        home page and the "Build your idea" page
+src/components/   one file per page section
+src/layouts/      shared page shell and form script
+src/styles/       global CSS
+public/           CNAME, robots.txt
+.github/workflows/deploy.yml   build and deploy
+```
 
-## Running it on your own computer (optional)
-1. Install [Node.js](https://nodejs.org) (version 22.12 or newer; the "LTS" download is fine).
-2. In a terminal, inside this folder, run:
-   ```
-   npm install
-   npm run dev
-   ```
-3. Open the address it prints (http://localhost:4321/tt8concepts-github/). The page
-   updates live as you save files.
+## Built by
 
-Other commands: `npm run build` (makes the final site in `dist/`) and
-`npm run preview` (shows that built site locally).
+Tony Sofo / T&T 8 Concepts, Charlotte, NC.
