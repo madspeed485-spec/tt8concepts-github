@@ -421,7 +421,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .card--link { cursor: pointer; border-color: rgba(240,24,43,.45); }
 .card__cover { position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
 .card__cta { grid-column: 2; margin-top: 6px; color: #FF3446; font-weight: 600; font-size: 14px; }
-@media (min-width: 721px) { .cards > li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (min-width: 561px) { .cards > li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 
 /* Contact: full-width stacked layout */
 .contact__grid { display: block !important; }
